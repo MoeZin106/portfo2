@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zin Zalatt · BIM Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React & ReactDOM -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+
+    <!-- Babel Standalone -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+
+    <style>
+      /* ─── Reset & base ─── */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        background: #f8fafc;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #e2e8f0;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2563eb;
+        border-radius: 8px;
+      }
+
+      .container-custom {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* ─── Navbar ─── */
+      .navbar-glass {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .nav-link {
+        position: relative;
+        color: #475569;
+        transition: color 0.3s ease;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2563eb;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover {
+        color: #0f172a;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: #0f172a;
+      }
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .hamburger-line {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #0f172a;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+      .hamburger-line + .hamburger-line {
+        margin-top: 6px;
+      }
+      .hamburger-active .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+      .hamburger-active .hamburger-line:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger-active .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+      .mobile-menu {
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      /* ─── Section titles ─── */
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .section-title span {
+        color: #2563eb;
+      }
+      .section-underline {
+        width: 50px;
+        height: 3px;
+        background: #2563eb;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+      }
+      .section-underline.centered {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+      }
+      .exp-card {
+        border-left: 3px solid #2563eb;
+        padding-left: 1.25rem;
+      }
+
+      /* ─── Project Gallery ─── */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+      }
+      .gallery-item {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        background: #eef2ff;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+      }
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 48px rgba(37, 99, 235, 0.12);
+        z-index: 2;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #ffffff;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.04);
+      }
+      .gallery-item .placeholder-icon {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.4rem;
+        color: #94a3b8;
+        pointer-events: none;
+        background: linear-gradient(145deg, #eef2ff, #dbeafe);
+      }
+      .gallery-item .placeholder-icon i {
+        opacity: 0.35;
+      }
+      .gallery-item .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(37, 99, 235, 0.04);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      .gallery-item:hover .overlay {
+        opacity: 1;
+      }
+
+      /* ─── Lightbox Modal ─── */
+      .lightbox-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        padding: 2rem;
+      }
+      .lightbox-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .lightbox-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        background: transparent;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+        transform: scale(0.95);
+        transition: transform 0.3s ease;
+      }
+      .lightbox-overlay.open .lightbox-content {
+        transform: scale(1);
+      }
+      .lightbox-content img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+        background: #0f172a;
+      }
+      .lightbox-content .placeholder-icon-lg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 300px;
+        height: 300px;
+        background: #1e293b;
+        color: #475569;
+        font-size: 6rem;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(4px);
+        border: none;
+        color: #fff;
+        font-size: 1.8rem;
+        cursor: pointer;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.25s ease;
+        z-index: 10;
+      }
+      .lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      /* ─── Skills & other components ─── */
+      .skill-badge {
+        background: #f1f5f9;
+        padding: 0.4rem 1rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #1e293b;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+      }
+      .skill-badge:hover {
+        background: #dbeafe;
+        border-color: #2563eb;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+      }
+      .skill-badge-lg {
+        padding: 0.6rem 1.4rem;
+        font-size: 0.95rem;
+      }
+
+      .software-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      }
+      .software-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(37, 99, 235, 0.1);
+        border-color: #2563eb;
+      }
+      .software-card .icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: #eef2ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        font-size: 1.6rem;
+        color: #2563eb;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 1.2rem;
+        border-radius: 12px;
+        background: #f8fafc;
+        transition: background 0.3s ease;
+        border: 1px solid transparent;
+      }
+      .contact-item:hover {
+        background: #eef2ff;
+        border-color: #2563eb;
+      }
+      .contact-item .icon-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #2563eb;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      .profile-img {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #eef2ff, #dbeafe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4.8rem;
+        color: #94a3b8;
+        border: 4px solid #ffffff;
+        box-shadow: 0 8px 32px rgba(37, 99, 235, 0.12);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .profile-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-block {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+      }
+      @media (min-width: 768px) {
+        .section-block {
+          padding-top: 3.5rem;
+          padding-bottom: 3.5rem;
+        }
+      }
+
+      /* ─── Responsive ─── */
+      @media (max-width: 1024px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1rem;
+        }
+      }
+      @media (max-width: 768px) {
+        .profile-img {
+          width: 190px;
+          height: 190px;
+          font-size: 3.2rem;
+        }
+        .section-title {
+          font-size: 1.6rem;
+        }
+        .container-custom {
+          padding: 0 1rem;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.9rem;
+        }
+        .gallery-item .placeholder-icon {
+          font-size: 2.4rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .profile-img {
+          width: 155px;
+          height: 155px;
+          font-size: 2.6rem;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.7rem;
+        }
+        .gallery-item {
+          aspect-ratio: 4 / 3;
+        }
+        .gallery-item .placeholder-icon {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef, useCallback } = React;
+
+      // ─── Navbar ──────────────────────────────────────────────────
+      function Navbar() {
+        const [isOpen, setIsOpen] = useState(false);
+        const [active, setActive] = useState("home");
+        const links = [
+          { id: "home", label: "Home" },
+          { id: "about", label: "About" },
+          { id: "education", label: "Education" },
+          { id: "experience", label: "Experience" },
+          { id: "skills", label: "Skills" },
+          { id: "projects", label: "Projects" },
+          { id: "contact", label: "Contact" },
+        ];
+
+        const toggleMenu = () => setIsOpen(!isOpen);
+        const closeMenu = () => setIsOpen(false);
+
+        useEffect(() => {
+          const handleScroll = () => {
+            const scrollY = window.scrollY + 100;
+            let current = "home";
+            for (const link of links) {
+              const el = document.getElementById(link.id);
+              if (el) {
+                const top = el.offsetTop;
+                if (scrollY >= top) current = link.id;
+              }
+            }
+            setActive(current);
+          };
+          window.addEventListener("scroll", handleScroll, { passive: true });
+          return () => window.removeEventListener("scroll", handleScroll);
+        }, []);
+
+        return (
+          <>
+            <nav className="fixed top-0 left-0 w-full z-50 navbar-glass px-4 md:px-8 py-3">
+              <div className="container-custom flex items-center justify-between">
+                <a
+                  href="#home"
+                  className="text-xl font-bold text-[#0f172a] tracking-tight"
+                >
+                  Zin <span className="text-[#2563eb]"> Zalatt </span>{" "}
+                </a>{" "}
+                <div className="hidden md:flex items-center gap-8">
+                  {" "}
+                  {links.map(({ id, label }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      className={`nav-link ${active === id ? "active" : ""}`}
+                    >
+                      {label}{" "}
+                    </a>
+                  ))}{" "}
+                </div>{" "}
+                <button
+                  onClick={toggleMenu}
+                  className={`md:hidden flex flex-col items-center ${
+                    isOpen ? "hamburger-active" : ""
+                  }`}
+                  aria-label="Toggle menu"
+                >
+                  <span className="hamburger-line"> </span>{" "}
+                  <span className="hamburger-line"> </span>{" "}
+                  <span className="hamburger-line"> </span>{" "}
+                </button>{" "}
+              </div>{" "}
+              <div
+                className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+                  isOpen ? "max-h-[450px] opacity-100" : "max-h-0 opacity-0"
+                }`}
+              >
+                <div className="mobile-menu px-4 py-4 flex flex-col gap-3">
+                  {" "}
+                  {links.map(({ id, label }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      className={`nav-link ${
+                        active === id ? "active" : ""
+                      } text-base py-2`}
+                      onClick={closeMenu}
+                    >
+                      {label}{" "}
+                    </a>
+                  ))}{" "}
+                </div>{" "}
+              </div>{" "}
+            </nav>{" "}
+          </>
+        );
+      }
+
+      // ─── Hero ────────────────────────────────────────────────────
+      function Hero() {
+        return (
+          <section
+            id="home"
+            className="flex items-center pt-24 pb-10 md:pb-12 bg-[#f8fafc]"
+          >
+            <div className="container-custom w-full">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div className="order-2 lg:order-1">
+                  <p className="text-sm font-semibold text-[#2563eb] tracking-[0.15em] uppercase mb-2">
+                    BIM Portfolio
+                  </p>{" "}
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0f172a] leading-tight">
+                    Zin <span className="text-[#2563eb]">Zalatt</span> Ni
+                  </h1>{" "}
+                  <p className="text-[#475569] text-base sm:text-lg max-w-lg mt-4 leading-relaxed">
+                    Civil Engineer · BIM Specialist · 5 + years of experience in
+                    construction industry, specializing in Revit, Navisworks &
+                    AutoCAD.
+                  </p>{" "}
+                  <div className="flex flex-wrap gap-4 mt-6">
+                    <a
+                      href="#projects"
+                      className="bg-[#2563eb] text-white px-6 py-3 rounded-full font-semibold text-sm transition-all hover:bg-[#1d4ed8] hover:shadow-lg hover:shadow-blue-500/25"
+                    >
+                      View Projects
+                    </a>{" "}
+                    <a
+                      href="#contact"
+                      className="border border-[#2563eb] text-[#2563eb] px-6 py-3 rounded-full font-semibold text-sm transition-all hover:bg-[#2563eb] hover:text-white"
+                    >
+                      Contact Me
+                    </a>{" "}
+                  </div>{" "}
+                </div>{" "}
+                <div className="order-1 lg:order-2 flex justify-center">
+                  <div className="profile-img">
+                    <img
+                      src="assets/profile.png"
+                      alt="Zin Zalatt Ni"
+                    />
+                  </div>{" "}
+                </div>{" "}
+              </div>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── About ───────────────────────────────────────────────────
+      function About() {
+        const ref = useRef(null);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.12 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        return (
+          <section id="about" className="section-block px-4 bg-[#f8fafc]">
+            <div ref={ref} className="reveal container-custom">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="section-title">
+                  About <span> Me </span>{" "}
+                </h2>{" "}
+                <div className="section-underline centered"> </div>{" "}
+              </div>{" "}
+              <div className="max-w-4xl mx-auto card p-8 md:p-12">
+                <p className="text-[#334155] text-base md:text-lg leading-relaxed">
+                  I 'm a Civil Engineer with over five years of experience in
+                  the construction industry, specializing in drafting and
+                  modeling. I expertise in using BIM software such as Autodesk
+                  Revit, Navisworks and AutoCAD to create digital
+                  representations of various types of buildings.
+                  <br /> <br />
+                  After graduating with a Bachelor's degree in Civil Engineering
+                  in Myanmar, I worked as a precast drafter on Singapore
+                  projects for about two years, and then worked as a BIM Modeler
+                  (Electrical) at SOE Engineering Company, handling outsource
+                  work from Singapore HDB Projects for nearly two years. My
+                  current role is Drafter at JA Scaffolding Engineering in
+                  Singapore.
+                  <br /> <br />I 'm proficient in working under pressure with
+                  minimal error in limited time, and can work well both
+                  individually and in groups.
+                </p>{" "}
+              </div>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── Education ───────────────────────────────────────────────
+      function Education() {
+        const ref = useRef(null);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.1 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        const certs = [
+          "Revit Architecture & Structure Advanced — April 2024",
+          "Navisworks Manage & Fuzor — July 2024",
+          "AutoCAD 2D Essentials — November 2024",
+        ];
+
+        const languages = [
+          { name: "Burmese", level: "Native" },
+          { name: "English", level: "Proficient" },
+          { name: "Chinese", level: "Proficient" },
+        ];
+
+        return (
+          <section id="education" className="section-block px-4 bg-[#f8fafc]">
+            <div ref={ref} className="reveal container-custom">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="section-title">
+                  Education <span> & Credentials </span>{" "}
+                </h2>{" "}
+                <div className="section-underline centered"> </div>{" "}
+              </div>{" "}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="card p-6 md:p-8">
+                  <h3 className="text-lg font-bold text-[#0f172a] mb-3 flex items-center gap-2">
+                    <i className="fa-solid fa-graduation-cap text-[#2563eb]">
+                      {" "}
+                    </i>{" "}
+                    Degree{" "}
+                  </h3>{" "}
+                  <p className="font-semibold text-[#0f172a]">
+                    Technological University (Sagaing, Myanmar)
+                  </p>{" "}
+                  <p className="text-[#475569] text-sm">
+                    Bachelor of Engineering (Civil)
+                  </p>{" "}
+                  <p className="text-[#94a3b8] text-sm mt-1">
+                    <i className="fa-regular fa-calendar mr-1"> </i> Oct 2013 –
+                    Oct 2019
+                  </p>{" "}
+                </div>{" "}
+                <div className="card p-6 md:p-8">
+                  <h3 className="text-lg font-bold text-[#0f172a] mb-3 flex items-center gap-2">
+                    <i className="fa-solid fa-certificate text-[#2563eb]"> </i>{" "}
+                    Certificates{" "}
+                  </h3>{" "}
+                  <ul className="space-y-2 text-[#334155] text-sm">
+                    {" "}
+                    {certs.map((c, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <i className="fa-solid fa-check-circle text-[#2563eb] text-xs mt-1"></i>{" "}
+                        <span> {c} </span>{" "}
+                      </li>
+                    ))}{" "}
+                  </ul>{" "}
+                </div>{" "}
+                <div className="card p-6 md:p-8 md:col-span-2">
+                  <h3 className="text-lg font-bold text-[#0f172a] mb-3 flex items-center gap-2">
+                    <i className="fa-solid fa-language text-[#2563eb]"> </i>{" "}
+                    Languages{" "}
+                  </h3>{" "}
+                  <div className="flex flex-wrap gap-4">
+                    {" "}
+                    {languages.map((l, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2 bg-[#f1f5f9] px-4 py-2 rounded-full"
+                      >
+                        <span className="font-medium text-[#0f172a]">
+                          {" "}
+                          {l.name}{" "}
+                        </span>{" "}
+                        <span className="text-[#64748b] text-sm">
+                          {" "}
+                          · {l.level}{" "}
+                        </span>{" "}
+                      </div>
+                    ))}{" "}
+                  </div>{" "}
+                </div>{" "}
+              </div>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── Experience ─────────────────────────────────────────────
+      function Experience() {
+        const ref = useRef(null);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.1 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        const jobs = [
+          {
+            title: "Drafter",
+            company: "JA Scaffolding Engineering Pte, Ltd.",
+            period: "March 2025 – Current",
+          },
+          {
+            title: "BIM Modeler (Electrical)",
+            company: "SOE Engineering Pte., Ltd.",
+            period: "May 2023 – Feb 2025",
+          },
+          {
+            title: "Drafter",
+            company: "SOE Engineering Pte., Ltd.",
+            period: "July 2021 – April 2023",
+          },
+          {
+            title: "Site Engineer",
+            company: "Home Champion Co., Ltd.",
+            period: "February 2020 – June 2021",
+          },
+        ];
+
+        return (
+          <section id="experience" className="section-block px-4 bg-[#f8fafc]">
+            <div ref={ref} className="reveal container-custom">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="section-title">
+                  Work <span> Experience </span>{" "}
+                </h2>{" "}
+                <div className="section-underline centered"> </div>{" "}
+              </div>{" "}
+              <div className="max-w-3xl mx-auto space-y-4">
+                {" "}
+                {jobs.map((job, i) => (
+                  <div key={i} className="card p-6 md:p-8 exp-card">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h4 className="text-lg font-bold text-[#0f172a]">
+                          {job.title}{" "}
+                        </h4>{" "}
+                        <p className="text-[#475569] font-medium">
+                          {job.company}{" "}
+                        </p>{" "}
+                      </div>{" "}
+                      <span className="text-[#94a3b8] text-sm font-medium whitespace-nowrap bg-[#f1f5f9] px-3 py-1 rounded-full">
+                        {job.period}{" "}
+                      </span>{" "}
+                    </div>{" "}
+                  </div>
+                ))}{" "}
+              </div>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── Skills ─────────────────────────────────────────────────
+      function Skills() {
+        const ref = useRef(null);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.08 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        const software = [
+          {
+            name: "Autodesk Revit",
+            icon: "fa-solid fa-cube",
+            color: "#2563eb",
+          },
+          {
+            name: "Autodesk BIM 360",
+            icon: "fa-solid fa-cloud",
+            color: "#2563eb",
+          },
+          {
+            name: "Navisworks Manage",
+            icon: "fa-solid fa-diagram-project",
+            color: "#2563eb",
+          },
+          { name: "ETABS", icon: "fa-solid fa-building", color: "#2563eb" },
+          { name: "AutoCAD", icon: "fa-solid fa-pen-ruler", color: "#2563eb" },
+        ];
+
+        const skills = [
+          "BIM Modeling",
+          "Revit Structure",
+          "Revit Architecture",
+          "Clash Detection",
+          "3D Visualization",
+          "Construction Documentation",
+          "Structural Analysis",
+          "Precast Detailing",
+          "Coordination",
+          "Building Services",
+          "Project Training",
+        ];
+
+        return (
+          <section id="skills" className="section-block px-4 bg-[#f8fafc]">
+            <div ref={ref} className="reveal container-custom">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="section-title">
+                  Software <span> & Skills </span>{" "}
+                </h2>{" "}
+                <div className="section-underline centered"> </div>{" "}
+              </div>{" "}
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+                {" "}
+                {software.map((s, i) => (
+                  <div key={i} className="software-card">
+                    <div className="icon-wrap">
+                      <i className={s.icon}> </i>{" "}
+                    </div>{" "}
+                    <p className="font-semibold text-[#0f172a] text-sm">
+                      {s.name}{" "}
+                    </p>{" "}
+                  </div>
+                ))}{" "}
+              </div>{" "}
+              <div className="flex flex-wrap justify-center gap-2.5">
+                {" "}
+                {skills.map((s, i) => (
+                  <span key={i} className="skill-badge skill-badge-lg">
+                    <i className="fa-solid fa-check text-[#2563eb] text-xs"></i>{" "}
+                    {s}{" "}
+                  </span>
+                ))}{" "}
+              </div>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── Projects — with Lightbox ────────────────────────────
+      function Projects() {
+        const ref = useRef(null);
+        const [selectedImage, setSelectedImage] = useState(null);
+
+        // Close on Escape
+        useEffect(() => {
+          const handleKey = (e) => {
+            if (e.key === "Escape") setSelectedImage(null);
+          };
+          window.addEventListener("keydown", handleKey);
+          return () => window.removeEventListener("keydown", handleKey);
+        }, []);
+
+        // Prevent body scroll when modal is open
+        useEffect(() => {
+          if (selectedImage) {
+            document.body.style.overflow = "hidden";
+          } else {
+            document.body.style.overflow = "";
+          }
+          return () => {
+            document.body.style.overflow = "";
+          };
+        }, [selectedImage]);
+
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.05 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        const images = [
+          {
+            id: 0,
+            src: "assets/01-project-overview.png",
+            alt: "10-Storey Residential Project – Structural Model Overview",
+          },
+          {
+            id: 1,
+            src: "assets/02-typical-floor-plan.png",
+            alt: "Typical Floor Plan – Specialized Structure Project",
+          },
+          {
+            id: 2,
+            src: "assets/03-front-right-view.png",
+            alt: "Front View & Right View – Building Elevations",
+          },
+          {
+            id: 3,
+            src: "assets/04-piling-pilecap-layout.png",
+            alt: "Piling Layout Plan & Pilecap Layout Plan",
+          },
+          {
+            id: 4,
+            src: "assets/05-concrete-body-pilecap.png",
+            alt: "Concrete Body Layout Plan & Two Pile Group Pilecap Schedule",
+          },
+          {
+            id: 5,
+            src: "assets/06-column-beam-details.png",
+            alt: "Column Details & Beam Connection Details",
+          },
+          {
+            id: 6,
+            src: "assets/07-unit-plan-3d.png",
+            alt: "4-Room Unit Plan & 3D View",
+          },
+          {
+            id: 7,
+            src: "assets/08-revit-families.png",
+            alt: "3 Pile Group Family & Beam Drop with Haunch Family",
+          },
+          {
+            id: 8,
+            src: "assets/09-precast-framing.png",
+            alt: "Precast Wall Framing Plan & Precast Large Panel Slab Framing Plan",
+          },
+          {
+            id: 9,
+            src: "assets/10-precast-column.png",
+            alt: "Precast Column with Beam & Precast Column Shopdrawing",
+          },
+          {
+            id: 10,
+            src: "assets/11-precast-beam-lps.png",
+            alt: "Precast Beam & Precast LPS Shopdrawing",
+          },
+          {
+            id: 11,
+            src: "assets/12-precast-staircase-wall.png",
+            alt: "Precast Staircase & Precast Wall Shopdrawing",
+          },
+        ];
+
+        const openLightbox = (img) => {
+          setSelectedImage(img);
+        };
+
+        const closeLightbox = () => {
+          setSelectedImage(null);
+        };
+
+        return (
+          <>
+            <section id="projects" className="section-block px-4 bg-[#f8fafc]">
+              <div ref={ref} className="reveal container-custom">
+                <div className="text-center mb-6 md:mb-8">
+                  <h2 className="section-title">
+                    Project <span> Gallery </span>{" "}
+                  </h2>{" "}
+                  <div className="section-underline centered"> </div>{" "}
+                </div>{" "}
+                <div className="gallery-grid">
+                  {" "}
+                  {images.map((img) => (
+                    <div
+                      key={img.id}
+                      className="gallery-item"
+                      onClick={() => openLightbox(img)}
+                    >
+                      {!img.src && (
+                        <div className="placeholder-icon">
+                          <i className="fa-regular fa-image"> </i>{" "}
+                        </div>
+                      )}{" "}
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        onError={(e) => {
+                          e.target.style.display = "none";
+                        }}
+                      />{" "}
+                      <div className="overlay"> </div>{" "}
+                    </div>
+                  ))}{" "}
+                </div>{" "}
+                <p className="text-center text-[#94a3b8] text-sm mt-6">
+                  <i className="fa-regular fa-circle-info mr-1"> </i> Click any
+                  image to enlarge — 10-Storey Residential Structural Project
+                </p>{" "}
+              </div>{" "}
+            </section>
+            {/* Lightbox Modal */}{" "}
+            <div
+              className={`lightbox-overlay ${selectedImage ? "open" : ""}`}
+              onClick={closeLightbox}
+            >
+              <div
+                className="lightbox-content"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button className="lightbox-close" onClick={closeLightbox}>
+                  <i className="fa-solid fa-xmark"> </i>{" "}
+                </button>{" "}
+                {selectedImage && (
+                  <>
+                    {selectedImage.src ? (
+                      <img
+                        src={selectedImage.src}
+                        alt={selectedImage.alt}
+                        onError={(e) => {
+                          e.target.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <div className="placeholder-icon-lg">
+                        <i className="fa-regular fa-image"> </i>{" "}
+                      </div>
+                    )}{" "}
+                  </>
+                )}{" "}
+              </div>{" "}
+            </div>{" "}
+          </>
+        );
+      }
+
+      // ─── Contact ─────────────────────────────────────────────
+      function Contact() {
+        const ref = useRef(null);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            },
+            { threshold: 0.1 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        const contacts = [
+          {
+            label: "Phone / WhatsApp",
+            value: "+65 86732342",
+            icon: "fa-solid fa-phone",
+            href: "tel:+6586732342",
+          },
+          {
+            label: "Email",
+            value: "zinzalattni75@gmail.com",
+            icon: "fa-solid fa-envelope",
+            href: "mailto:zinzalattni75@gmail.com",
+          },
+        ];
+
+        return (
+          <section
+            id="contact"
+            className="section-block px-4 bg-[#0f172a] text-white"
+          >
+            <div ref={ref} className="reveal container-custom">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-white">
+                  Get In <span className="text-[#60a5fa]"> Touch </span>{" "}
+                </h2>{" "}
+                <div className="section-underline centered bg-[#60a5fa]"> </div>{" "}
+              </div>{" "}
+              <div className="max-w-2xl mx-auto space-y-4">
+                {" "}
+                {contacts.map((c, i) => (
+                  <a
+                    key={i}
+                    href={c.href}
+                    className="contact-item bg-[#1e293b] border border-[#334155] hover:border-[#60a5fa] hover:bg-[#1e293b] text-white block transition-all"
+                  >
+                    <div className="icon-circle bg-[#2563eb]">
+                      <i className={c.icon}> </i>{" "}
+                    </div>{" "}
+                    <div>
+                      <p className="text-xs text-[#94a3b8] font-medium uppercase tracking-wider">
+                        {c.label}{" "}
+                      </p>{" "}
+                      <p className="font-medium"> {c.value} </p>{" "}
+                    </div>{" "}
+                  </a>
+                ))}{" "}
+              </div>{" "}
+              <p className="text-center text-[#94a3b8] text-sm mt-6">
+                <i className="fa-regular fa-copyright mr-1"> </i> 2026 Zin
+                Zalatt Ni — BIM Portfolio{" "}
+              </p>{" "}
+            </div>{" "}
+          </section>
+        );
+      }
+
+      // ─── Footer ─────────────────────────────────────────────
+      function Footer() {
+        return (
+          <footer className="bg-[#0f172a] border-t border-[#1e293b] px-4 py-5">
+            <div className="container-custom flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-[#64748b] text-sm">
+                © 2026 Zin Zalatt Ni · BIM Portfolio
+              </p>{" "}
+              <div className="flex items-center gap-4 text-[#64748b] text-sm">
+                <span>
+                  {" "}
+                  Built with{" "}
+                  <i className="fa-solid fa-heart text-[#2563eb] mx-1"></i>{" "}
+                  React & Tailwind{" "}
+                </span>{" "}
+              </div>{" "}
+            </div>{" "}
+          </footer>
+        );
+      }
+
+      // ─── App ────────────────────────────────────────────────────
+      function App() {
+        return (
+          <div className="min-h-screen bg-[#f8fafc]">
+            <Navbar />
+            <Hero />
+            <About />
+            <Education />
+            <Experience />
+            <Skills />
+            <Projects />
+            <Contact />
+            <Footer />
+          </div>
+        );
+      }
+
+      // ─── Mount ──────────────────────────────────────────────────
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
